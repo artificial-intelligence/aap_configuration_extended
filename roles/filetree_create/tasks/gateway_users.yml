@@ -23,5 +23,5 @@
     dest: "{{ output_path }}/gateway_users.yaml"
     mode: '0644'
   vars:
-    current_gateway_users_asset_value: "{{ gateway_users_lookvar }}"
+    current_gateway_users_asset_value: "{{ gateway_users_lookvar if export_remote_users else gateway_users_lookvar | selectattr('associated_authenticators', 'equalto', {}) | map('combine', {'type': 'user'}) }}"
 ...

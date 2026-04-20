@@ -16,6 +16,7 @@ controller_settings: []
 aap_teams: []
 aap_user_accounts: []
 controller_workflows: []
+export_remote_users: true
 
 # Output directory path
 output_path: "/tmp/filetree_output"
